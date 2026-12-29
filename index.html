@@ -1,0 +1,466 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《三国萌将录：无限抽卡模拟器》官方网站 — 折桂令工作室</title>
+  <meta name="description" content="《三国萌将录：无限抽卡模拟器》官方主页：真3D青铜合虎符抽卡、100位三国百美满编图鉴、V1.3鸿蒙天命1/100万异变闪卡、小乔免费自动托管十连，0充值纯粹抽卡体验，立即前往 TapTap 免费畅玩！" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #0b080e;
+      --bg-card: #16101a;
+      --gold: #e5b85c;
+      --gold-bright: #fef08a;
+      --crimson: #b91c1c;
+      --crimson-bright: #ef4444;
+      --tap: #15c5ce;
+      --tap-dark: #0e9aa3;
+      --text: #f7f1e3;
+      --muted: #b9ab94;
+      --border: rgba(229, 184, 92, 0.34);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(168, 28, 36, 0.24) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 40% at 85% 35%, rgba(180, 83, 9, 0.14) 0%, transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* 顶部官方导航栏 */
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 8, 14, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand img {
+      width: 42px; height: 42px; border-radius: 10px;
+      border: 1.5px solid var(--gold); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+    .brand-title { font-size: 16px; font-weight: 900; color: var(--gold-bright); letter-spacing: 0.5px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; color: #e2d5bc; }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .tap-btn-sm {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: linear-gradient(135deg, #15c5ce, #0aa5af);
+      color: #042226; font-weight: 900; font-size: 13px;
+      padding: 8px 16px; border-radius: 999px;
+      box-shadow: 0 4px 18px rgba(21, 197, 206, 0.38);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .tap-btn-sm:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* 首屏主视觉 Hero */
+    .hero {
+      max-width: 1120px; margin: 0 auto; padding: 48px 20px 44px;
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 36px; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(185, 28, 28, 0.24); border: 1px solid rgba(254, 240, 138, 0.45);
+      color: var(--gold-bright); font-size: 12px; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.2vw, 48px); line-height: 1.18; font-weight: 900;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 52%, #d97706 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 14px; letter-spacing: 1px;
+    }
+    .hero-lead {
+      font-size: 16px; color: #e2d5bc; margin-bottom: 22px; max-width: 540px;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .hero-tag {
+      padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 800;
+      background: rgba(255, 244, 214, 0.06); border: 1px solid var(--border); color: #fce5a2;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .tap-official-btn {
+      display: inline-flex; align-items: center; gap: 11px;
+      padding: 14px 26px; border-radius: 14px;
+      background: linear-gradient(135deg, #16d1da 0%, #0ea5b0 100%);
+      color: #031f24; font-weight: 900; font-size: 16px;
+      border: 1.5px solid #a5f3fc;
+      box-shadow: 0 12px 30px rgba(21, 197, 206, 0.35);
+      transition: transform .16s ease, filter .16s ease;
+    }
+    .tap-official-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .tap-logo-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #042226; color: #16d1da; font-weight: 900; font-size: 12px;
+      padding: 4px 8px; border-radius: 7px; letter-spacing: 0.5px;
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 22px; border-radius: 14px; font-size: 15px; font-weight: 800;
+      border: 1.5px solid var(--border); background: rgba(255, 244, 214, 0.05); color: var(--gold-bright);
+    }
+    .btn-outline:hover { border-color: var(--gold-bright); background: rgba(229, 184, 92, 0.12); }
+
+    .hero-visual {
+      position: relative; border-radius: 18px; overflow: hidden;
+      border: 1.5px solid rgba(254, 240, 138, 0.55);
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.78), 0 0 40px rgba(185, 28, 28, 0.25);
+      background: #120c16;
+    }
+    .hero-visual img { width: 100%; display: block; object-fit: cover; }
+    .hero-caption {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 16px; background: linear-gradient(90deg, #1b1118, #120b12);
+      border-top: 1px solid var(--border); font-size: 12.5px; color: #fce5a2; font-weight: 700;
+    }
+
+    /* 通用区块 */
+    .section { max-width: 1120px; margin: 0 auto; padding: 36px 20px; }
+    .sec-head { text-align: center; margin-bottom: 26px; }
+    .sec-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; }
+    .sec-head h2 {
+      font-size: clamp(22px, 3vw, 32px); font-weight: 900; color: #fff8dc; margin-top: 6px;
+    }
+    .sec-head p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+    /* 四大核心玩法卡片 */
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .feat-card {
+      background: linear-gradient(180deg, rgba(28, 20, 32, 0.94), rgba(16, 11, 20, 0.96));
+      border: 1px solid var(--border); border-radius: 16px; padding: 20px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .feat-pill {
+      display: inline-block; width: fit-content; padding: 3px 10px; border-radius: 99px;
+      font-size: 11px; font-weight: 900; background: rgba(185, 28, 28, 0.34);
+      border: 1px solid rgba(254, 240, 138, 0.45); color: var(--gold-bright);
+    }
+    .feat-card h3 { font-size: 17px; font-weight: 900; color: #fce5a2; }
+    .feat-card p { font-size: 13px; color: #d6cbb8; line-height: 1.65; }
+
+    /* 天命三阶异变展示条 */
+    .variant-banner {
+      background: linear-gradient(135deg, rgba(35, 16, 28, 0.96), rgba(18, 12, 24, 0.98));
+      border: 1.5px solid rgba(254, 240, 138, 0.5); border-radius: 18px; padding: 26px 24px;
+      display: grid; grid-template-columns: 1.1fr 1.9fr; gap: 24px; align-items: center;
+    }
+    .variant-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .v-tier {
+      padding: 16px 14px; border-radius: 12px; text-align: center;
+      background: rgba(10, 7, 13, 0.78); border: 1.5px solid var(--border);
+    }
+    .v-tier.gilded { border-color: #fde047; }
+    .v-tier.prismatic { border-color: #7dd3fc; }
+    .v-tier.celestial { border-color: #fda4af; box-shadow: 0 0 24px rgba(244, 63, 94, 0.25); }
+    .v-tier .vn { font-size: 16px; font-weight: 900; }
+    .v-tier.gilded .vn { color: #fde047; }
+    .v-tier.prismatic .vn { color: #7dd3fc; }
+    .v-tier.celestial .vn { color: #fda4af; }
+    .v-tier .vo { font-size: 20px; font-weight: 900; color: #fff; margin: 6px 0 4px; }
+    .v-tier .vd { font-size: 12px; color: var(--muted); }
+
+    /* 百美代表名将图鉴赏析 */
+    .hero-gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .gcard {
+      position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 3 / 4;
+      border: 1.5px solid rgba(254, 240, 138, 0.52); background: #140f18;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .gcard img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .gcard-cap {
+      position: absolute; inset: auto 0 0 0; padding: 22px 8px 8px;
+      background: linear-gradient(180deg, transparent, rgba(8, 5, 11, 0.94) 60%);
+      text-align: center;
+    }
+    .gcard-name { font-size: 14px; font-weight: 900; color: #fffbeb; }
+    .gcard-sub { font-size: 11px; color: #fde68a; }
+
+    /* 实机截图展示 */
+    .shot-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .shot-card {
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #120d16;
+    }
+    .shot-card img { width: 100%; display: block; aspect-ratio: 9 / 16; object-fit: cover; }
+
+    /* 福利暗号与官方社区入口 */
+    .community-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    .panel {
+      background: linear-gradient(180deg, rgba(26, 18, 30, 0.94), rgba(14, 10, 18, 0.98));
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .panel h3 { font-size: 18px; font-weight: 900; color: var(--gold-bright); margin-bottom: 12px; }
+    .code-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .code-box {
+      padding: 12px 10px; border-radius: 10px; text-align: center; cursor: pointer;
+      background: rgba(185, 28, 28, 0.18); border: 1px dashed rgba(254, 240, 138, 0.55);
+    }
+    .code-box strong { display: block; font-size: 14px; color: #fffbeb; letter-spacing: 0.5px; }
+    .code-box span { font-size: 11px; color: #fde68a; }
+    .tap-card-box {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      background: linear-gradient(135deg, rgba(14, 154, 163, 0.16), rgba(20, 14, 26, 0.96));
+      border: 1.5px solid rgba(21, 197, 206, 0.58);
+    }
+    .tap-links-list { display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; }
+    .tap-links-list a {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(21, 197, 206, 0.32);
+      color: #cffafe; font-weight: 700;
+    }
+    .tap-links-list a:hover { background: rgba(21, 197, 206, 0.18); }
+
+    /* 页脚 */
+    footer {
+      margin-top: 32px; border-top: 1px solid var(--border);
+      background: rgba(8, 6, 11, 0.95); padding: 26px 20px; text-align: center;
+      font-size: 12.5px; color: var(--muted);
+    }
+    footer .f-tap {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px;
+      color: #67e8f9; font-weight: 800;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .variant-banner { grid-template-columns: 1fr; }
+      .hero-gallery { grid-template-columns: repeat(3, 1fr); }
+      .shot-grid { grid-template-columns: repeat(3, 1fr); }
+      .community-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      .variant-tiers { grid-template-columns: 1fr; }
+      .code-list { grid-template-columns: 1fr; }
+      .shot-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="icon.png" alt="三国萌将录图标" />
+        <div>
+          <div class="brand-title">三国萌将录：无限抽卡模拟器</div>
+          <div class="brand-sub">折桂令工作室 · 官方主页</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">核心玩法</a>
+        <a href="#variants">鸿蒙异变</a>
+        <a href="#heroes">百美图鉴</a>
+        <a href="#community">福利与攻略</a>
+      </nav>
+      <a class="tap-btn-sm" href="https://tap.cn/axqMsYDz" target="_blank" rel="noopener">
+        <span>TapTap 官方即玩</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">V1.3 鸿蒙天命版本现已上线 · 0充值纯粹抽卡体验</div>
+        <h1>真 3D 合虎符爽抽<br />集齐三国百美萌将</h1>
+        <p class="hero-lead">
+          亲手拖拽厚重青铜鎏金虎符合拢点将，体验长按御玺「假金逆转」晋升典藏 SP 的心跳瞬间！
+          100 位三国娘化名将与神兵全量实装，全新上线 <strong>1/100 万鸿蒙天命闪卡</strong> 与 <strong>小乔每日免费自动托管十连</strong>。
+        </p>
+        <div class="hero-tags">
+          <span class="hero-tag">真 3D PBR 虎符手感</span>
+          <span class="hero-tag">100 位满编百美图鉴</span>
+          <span class="hero-tag">1/100 万鸿蒙异变闪卡</span>
+          <span class="hero-tag">TapTap 云存档防丢档</span>
+        </div>
+        <div class="cta-row">
+          <a class="tap-official-btn" href="https://tap.cn/axqMsYDz" target="_blank" rel="noopener">
+            <span class="tap-logo-badge">TapTap</span>
+            <span>前往 TapTap 免费即点即玩</span>
+          </a>
+          <a class="btn-outline" href="https://www.taptap.cn/app/1219876/topic" target="_blank" rel="noopener">
+            进入 TapTap 官方社区与攻略站 ›
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="banner.jpg" alt="三国萌将录主视觉宣传图" />
+        <div class="hero-caption">
+          <span>TapTap 制造小游戏 · 手机即点即玩无需下载</span>
+          <a href="https://tap.cn/axqMsYDz" target="_blank" rel="noopener" style="color:#67e8f9;">立即体验 ›</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="sec-head">
+        <div class="sec-eyebrow">CORE FEATURES</div>
+        <h2>四大独创爽感机制</h2>
+        <p>把抽卡的仪式感、图鉴的收集深度与护肝自动挂机一次拉满</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feat-card">
+          <span class="feat-pill">手感革新</span>
+          <h3>真 3D 青铜合虎符</h3>
+          <p>指尖拖拽两半 3D 金属虎符合拢，六大阵营专属暗金信物同步点亮缝隙流光，并支持 360° 立体旋转赏鉴。</p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-pill">心跳仪式</span>
+          <h3>长按御玺 · 假金逆转</h3>
+          <p>绝世金光忽生异动时，亲手长按红色御玺压碎金封，原地蜕变为典藏 SP 名将，全屏 3D 光学全息鉴赏。</p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-pill">护肝托管</span>
+          <h3>小乔免费自动十连</h3>
+          <p>12 位手绘三国美人自由切换执事，每日免费领 10 分钟自动连抽托管，支持三愿定轨许愿与离线挂机报捷。</p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-pill">安全长留</span>
+          <h3>五重防丢档 + 双云榜</h3>
+          <p>全面接入 TapTap 云存档、14 项原生成就与白金徽章、双公开排行榜，以及离线校验防重「同袍赠卡码」。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="variants">
+      <div class="variant-banner">
+        <div>
+          <div class="sec-eyebrow">V1.3 CELESTIAL VARIANTS</div>
+          <h2 style="font-size:26px;color:#fffbeb;margin:6px 0 10px;">天命三阶异变闪卡体系</h2>
+          <p style="font-size:13.5px;color:#d6cbb8;">
+            集齐 100 位基础百美只是起点！任意萌将与神兵在点将瞬间皆可触发天命异变，解锁专属流光装帧与稀有编号，可在图鉴内自由切换装帧并生成专属欧皇海报。
+          </p>
+        </div>
+        <div class="variant-tiers">
+          <div class="v-tier gilded">
+            <div class="vn">鎏金闪卡</div>
+            <div class="vo">1 / 300</div>
+            <div class="vd">320 抽必保底 · 熔金尊框</div>
+          </div>
+          <div class="v-tier prismatic">
+            <div class="vn">琉璃幻彩</div>
+            <div class="vo">1 / 10,000</div>
+            <div class="vd">万中无一 · 极光琉璃全息</div>
+          </div>
+          <div class="v-tier celestial">
+            <div class="vn">鸿蒙天命</div>
+            <div class="vo">1 / 1,000,000</div>
+            <div class="vd">百万孤本 · 专属 HM 编号</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="heroes">
+      <div class="sec-head">
+        <div class="sec-eyebrow">100 THREE KINGDOMS BEAUTIES</div>
+        <h2>三国百美满编图鉴（部分典藏 SP 赏析）</h2>
+        <p>魏、蜀、吴、群四大阵营各 23 位名将 + 8 件传奇神兵 · 30 条收集羁绊全实装</p>
+      </div>
+      <div class="hero-gallery">
+        <div class="gcard"><img src="h_caocao.jpg" alt="曹操" /><div class="gcard-cap"><div class="gcard-name">曹操</div><div class="gcard-sub">SP · 魏武女帝</div></div></div>
+        <div class="gcard"><img src="h_zhugeliang.jpg" alt="诸葛亮" /><div class="gcard-cap"><div class="gcard-name">诸葛亮</div><div class="gcard-sub">SP · 卧龙军师</div></div></div>
+        <div class="gcard"><img src="h_lvbu.jpg" alt="吕布" /><div class="gcard-cap"><div class="gcard-name">吕布</div><div class="gcard-sub">SP · 无双战姬</div></div></div>
+        <div class="gcard"><img src="h_diaochan.jpg" alt="貂蝉" /><div class="gcard-cap"><div class="gcard-name">貂蝉</div><div class="gcard-sub">SP · 绝世舞姬</div></div></div>
+        <div class="gcard"><img src="h_zhouyu.jpg" alt="周瑜" /><div class="gcard-cap"><div class="gcard-name">周瑜</div><div class="gcard-sub">SP · 曲有误郎</div></div></div>
+        <div class="gcard"><img src="h_zhaoyun.jpg" alt="赵云" /><div class="gcard-cap"><div class="gcard-name">赵云</div><div class="gcard-sub">SSR · 常山枪姬</div></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-eyebrow">GAMEPLAY PREVIEW</div>
+        <h2>实机画面预览</h2>
+      </div>
+      <div class="shot-grid">
+        <div class="shot-card"><img src="s1.jpg" alt="3D青铜合虎符" /></div>
+        <div class="shot-card"><img src="s2.jpg" alt="长按御玺假金逆转" /></div>
+        <div class="shot-card"><img src="s3.jpg" alt="三国百美图鉴" /></div>
+        <div class="shot-card"><img src="s4.jpg" alt="侍女小乔代令阁" /></div>
+        <div class="shot-card"><img src="s5.jpg" alt="天命求签叠爆率" /></div>
+      </div>
+    </section>
+
+    <section class="section" id="community">
+      <div class="community-grid">
+        <div class="panel">
+          <h3>官方福利暗号（进游戏「赏赐」直接兑换）</h3>
+          <p style="font-size:13px;color:var(--muted);">轻点下方任意暗号即可复制，进入 TapTap 游戏内「赏赐」页输入立即到账：</p>
+          <div class="code-list">
+            <div class="code-box" onclick="copyCode('V130HONGMENG')">
+              <strong>V130HONGMENG</strong>
+              <span>100 虎符 + 300 残页</span>
+            </div>
+            <div class="code-box" onclick="copyCode('SANGUO666')">
+              <strong>SANGUO666</strong>
+              <span>30 虎符 + 200 残页</span>
+            </div>
+            <div class="code-box" onclick="copyCode('TAPTAP888')">
+              <strong>TAPTAP888</strong>
+              <span>30 虎符 + 200 残页</span>
+            </div>
+          </div>
+          <div id="copyTip" style="font-size:12px;color:#6ee7b7;margin-top:10px;min-height:18px;"></div>
+        </div>
+
+        <div class="panel tap-card-box">
+          <div>
+            <h3>TapTap 官方阵地</h3>
+            <p style="font-size:13px;color:#cbd5e1;margin-bottom:12px;">获取最新版本更新、百美图鉴攻略、签到领 150 虎符与同袍赠卡互换：</p>
+            <div class="tap-links-list">
+              <a href="https://tap.cn/axqMsYDz" target="_blank" rel="noopener">
+                <span>TapTap 游戏详情页（点击即玩）</span><span>→</span>
+              </a>
+              <a href="https://www.taptap.cn/app/1219876/topic" target="_blank" rel="noopener">
+                <span>TapTap 官方论坛 · 攻略与许愿池</span><span>→</span>
+              </a>
+              <a href="https://www.taptap.cn/app/1219876/review" target="_blank" rel="noopener">
+                <span>TapTap 玩家评价与反馈区</span><span>→</span>
+              </a>
+            </div>
+          </div>
+          <a class="tap-official-btn" style="justify-content:center;" href="https://tap.cn/axqMsYDz" target="_blank" rel="noopener">
+            <span class="tap-logo-badge">TapTap</span>
+            <span>立即打开《三国萌将录》</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="f-tap" href="https://tap.cn/axqMsYDz" target="_blank" rel="noopener">
+      TapTap 官方正版收录：https://www.taptap.cn/app/1219876
+    </a>
+    <div>© 2026 折桂令工作室 · 《三国萌将录：无限抽卡模拟器》官方网站 · 坚持 0 充值、纯粹三国国风收集体验</div>
+  </footer>
+
+  <script>
+    function copyCode(code) {
+      const tip = document.getElementById('copyTip');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          tip.textContent = '已复制暗号「' + code + '」，快去 TapTap 打开游戏兑换吧！';
+        });
+      } else {
+        tip.textContent = '福利暗号：' + code;
+      }
+    }
+  </script>
+</body>
+</html>
+
